@@ -266,4 +266,3 @@ A log record is a vraiable length record. We do not expect log readers needing t
 | 10 | create | `[mode(mode_t)]` |
 | 11 | write | `[offset(off_t)] [buf_size(size_t)] [buf]` |
 | 12 | truncate | `[size(off_t)]` |
-| 13 | fallocate | `[mode(int)] [offset(off_t)] [length (off_t)]` |
