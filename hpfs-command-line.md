@@ -4,9 +4,11 @@ RO/RW sessions need the **mount dir** specified as well. Mount dir is where the 
 
 ### Initiate ReadOnly session
 `hpfs ro <filesystem dir> <mount dir>`
+Sending SIGINT to hpfs ReadOnly session indicates session completion.
 
 ### Initiate ReadWrite session
 `hpfs rw <filesystem dir> <mount dir>`
+Sending SIGINT to hpfs ReadWrite session indicates session completion.
 
 ### Initiate merging process
-`hpfs mrege <filesystem dir>`
+`hpfs merge <filesystem dir>`
