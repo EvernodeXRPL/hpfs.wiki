@@ -1,7 +1,7 @@
 #### Log file structure
 Log file is a APPEND-only file with file holes. Field lengths shown in bits.
 ```
-[BOF] hpfs_version(16) | first_record_offset(64) | last_record_offset(64) | ...holes... | <first_record>...<last_record> [EOF]
+[BOF] hpfs_version(16) | first_record_offset(off_t) | last_record_offset(off_t) | ...holes... | <first_record>...<last_record> [EOF]
 ```
 
 #### Log record structure
