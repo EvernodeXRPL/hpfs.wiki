@@ -1,4 +1,4 @@
-# Architecture
+## Overview
 - RO/RW sessions are implemented as individual processes hosting single-threaded FUSE-based virtual filesystem as of relevant checkpoint state.
 - Merge operation is also implemented as an individual process.
 - The system keeps track of filesystem activity in an activity log file accessible to all hpfs processes.
