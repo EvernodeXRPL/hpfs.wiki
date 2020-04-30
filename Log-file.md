@@ -31,5 +31,5 @@ A log record is a vraiable length record. We do not expect log readers needing t
 | 8  | chown | `[uid(uid_t)] [gid(gid_t)]` |
 | 9  | utimens | `[timestamp(timespec*2)]` |
 | 10 | create | `[mode(mode_t)]` |
-| 11 | write | `[offset(off_t)] [buf_size(size_t)] [buf]` |
+| 11 | write | `[buf_size(size_t)] [offset(off_t)] [buf]` |
 | 12 | truncate | `[size(off_t)]` |
