@@ -11,7 +11,7 @@
 - This log can be played-back up to the desired point in order to form a "picture" of the state of the filesystem at that point in time.
 - Special 'checkpoint' markers are used to label log entries that marks the completion of RW sessions. RO sessions will always be based off of any of these 'checkpoint' markers.
 - RO/RW sessions and merge operation may place read/write locks (F_RDLCK/F_WRLCK) on relevent log records to avoid race conditions with managing the log records.
-- The log file is implemented as an APPEND-only (O_APPEND) file with the ability to purge portions of the file using [Linux File Holes](https://www.halolinux.us/kernel-reference/file-holes.html). Efficient purge ability is useful for merging operation (see below).
+- The log file is implemented as a single file with the ability to purge portions of the file using [Linux File Holes](https://www.halolinux.us/kernel-reference/file-holes.html). Efficient purge ability is useful for merging operation (see below).
 
 Following example shows how the activity log is built up over time. In this example, the system begins with the seed state containing a single existing file (file A) and an empty activity log file.
 | Log records | Lock type | Lock owner |
