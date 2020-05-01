@@ -7,10 +7,9 @@ Log file is a file with file holes. Field lengths shown in bits.
 #### Log record structure
 A log record is a variable length record. We do not expect log readers needing to "hop" over records hence there's no "record length" header.
 ```
-| timestamp(64) | flags(16) | vpath_len(16) | vpath | operation(8) | payload_len(64) | payload |
+| timestamp(64) | vpath_len(16) | vpath | operation(8) | payload_len(64) | payload |
 ```
 - **timestamp**: Used as the unique record id. This is useful if we want to search log records up to a specific point in time.
-- **flags**: 16 bit field which tracks status flags for the log record. `| is_checkpoint | <15 bits unused> |`
 - **vpath_len**: The length of the file/folder path on the virtual filesystem that this log record corresponds to.
 - **vpath**: The virtual file/folder path.
 - **operation**: The operation that was performed on the vpath (eg: create(), write(), setattr() etc...).
