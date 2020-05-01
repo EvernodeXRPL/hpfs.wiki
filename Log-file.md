@@ -1,19 +1,19 @@
 #### Log file structure
 Log file is a file with file holes. Field lengths shown in bits.
 ```
-[BOF] hpfs_version(16) | first_record_offset(off_t) | last_record_offset(off_t) | last_checkpoint_offset(off_t) | ...holes... | <first_record>...<last_record> [EOF]
+[BOF] hpfs_version | first_record_offset | last_record_offset | last_checkpoint_offset | ...holes... | <first_record>...<last_record> [EOF]
 ```
 
 #### Log record structure
 A log record is a variable length record. We do not expect log readers needing to "hop" over records hence there's no "record length" header.
 ```
-| timestamp(64) | vpath_len(16) | vpath | operation(8) | payload_len(64) | payload |
+| timestamp | operation | vpath_len | payload_len | vpath | payload |
 ```
 - **timestamp**: Used as the unique record id. This is useful if we want to search log records up to a specific point in time.
-- **vpath_len**: The length of the file/folder path on the virtual filesystem that this log record corresponds to.
-- **vpath**: The virtual file/folder path.
 - **operation**: The operation that was performed on the vpath (eg: create(), write(), setattr() etc...).
+- **vpath_len**: The length of the file/folder path on the virtual filesystem that this log record corresponds to.
 - **payload_len**: The length of the operation payload.
+- **vpath**: The virtual file/folder path.
 - **payload**: The operation payload which contains all the information required to perform the operation.
 
 #### Operations and payloads
