@@ -1,7 +1,7 @@
 #### Log file structure
 Log file is a file with file holes. Field lengths shown in bits.
 ```
-[BOF] hpfs_version(8) | first_record_offset(off_t) | last_record_offset(off_t) | last_checkpoint_offset(off_t) | ...holes... | <first_record>...<last_record> [EOF]
+[BOF] hpfs_version(16) | first_record_offset(off_t) | last_record_offset(off_t) | last_checkpoint_offset(off_t) | ...holes... | <first_record>...<last_record> [EOF]
 ```
 
 #### Log record structure
