@@ -22,9 +22,9 @@ A log record is a variable length record. We do not expect log readers needing t
 | --- | --------- | ------- |
 | 1  | mkdir | `[mode(mode_t)]` |
 | 2  | rmdir | `<no payload>` |
-| 3  | rename | `[to_path_len(16)] [to_path]` |
-| 4  | symlink | `[to_path_len(16)] [to_path]` *(not supported)* |
-| 5  | link | `[to_path_len(16)] [to_path]` *(not supported)* |
+| 3  | rename | `[to_path]` |
+| 4  | symlink | `[to_path]` *(not supported)* |
+| 5  | link | `[to_path]` *(not supported)* |
 | 6  | unlink | `<no payload>` |
 | 7  | chmod | `[mode(mode_t)]` |
 | 8  | chown | `[uid(uid_t)] [gid(gid_t)]` |
