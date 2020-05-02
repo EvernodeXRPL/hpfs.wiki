@@ -23,12 +23,12 @@ A log record is a variable length record. We do not expect log readers needing t
 | 1  | mkdir | `[mode(mode_t)]` |
 | 2  | rmdir | `<no payload>` |
 | 3  | rename | `[to_path_len(16)] [to_path]` |
-| 4  | symlink | `[to_path_len(16)] [to_path]` |
-| 5  | link | `[to_path_len(16)] [to_path]` |
+| 4  | symlink | `[to_path_len(16)] [to_path]` *(not supported)* |
+| 5  | link | `[to_path_len(16)] [to_path]` *(not supported)* |
 | 6  | unlink | `<no payload>` |
 | 7  | chmod | `[mode(mode_t)]` |
 | 8  | chown | `[uid(uid_t)] [gid(gid_t)]` |
-| 9  | utimens | `[timestamp(timespec*2)]` |
+| 9  | utimens | `[timestamp(timespec*2)]` *(not supported)* |
 | 10 | create | `[mode(mode_t)]` |
 | 11 | write | `[buf_size(size_t)] [offset(off_t)] [buf]` |
 | 12 | truncate | `[size(off_t)]` |
