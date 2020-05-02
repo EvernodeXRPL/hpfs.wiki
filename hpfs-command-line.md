@@ -14,3 +14,6 @@ Sending SIGINT to hpfs ReadWrite session indicates session completion.
 
 ### Initiate merging process
 `hpfs merge <filesystem dir>`
+
+### Print log file contents (for debugging)
+`hpfs rdlog <filesystem dir>`
