@@ -26,8 +26,8 @@ A log record is a variable length record. We do not expect log readers needing t
 | 4  | symlink | `[to_path]` *(not supported)* |
 | 5  | link | `[to_path]` *(not supported)* |
 | 6  | unlink | `<no payload>` |
-| 7  | chmod | `[mode(mode_t)]` |
-| 8  | chown | `[uid(uid_t)] [gid(gid_t)]` |
+| 7  | chmod | `[mode(mode_t)]` *(not supported)* |
+| 8  | chown | `[uid(uid_t)] [gid(gid_t)]` *(not supported)* |
 | 9  | utimens | `[timestamp(timespec*2)]` *(not supported)* |
 | 10 | create | `[mode(mode_t)]` |
 | 11 | write | `[buf_size(size_t)] [offset(off_t)] [buf]` |
