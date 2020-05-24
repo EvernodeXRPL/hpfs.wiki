@@ -34,3 +34,20 @@ The following filesystem operations cause the parent directory hash to be change
    - Source parent dir: `dir_hash = XOR(dir_hash, old_file_hash)`
    - Target parent dir: `dir_hash = XOR(dir_hash, new_file_hash)`
 1. **truncate**: `dir_hash = XOR(dir_hash, old_file_hash, new_file_hash)`
+
+## Hash map inquiry
+During **RW session**, hpfs supports inquiring about hash map information of the virtual filesystem. The query interface is provided via a virtual file path in the RW session virtual filesystem. The following information can be queried:
+
+### Directory children hashes
+List of child file/dir hashes under a specified directory.
+
+**Request**: Perform `read()` of `/hashmap.hpfs/<dir_path>`
+
+**Response**: List of entries of `[ entry_name (256 bytes) | is_file | entry_hash (32 bytes) ]`
+
+### File block hashes
+List of block hashes of a specified file.
+
+**Request**: Perform `read()` of `/hashmap.hpfs/<file_path>`
+
+**Response**: List of entries of `[ block_hash (32 bytes) ]`
