@@ -9,10 +9,12 @@ hpfs maintains a block hash map of all the virtual files in the filesystem so it
 1. Filesystem root hash is the `dir_hash` of the filesystem root directory.
 
 
-## Intialization
+## Hash map cache
 
-1. During **RW session** initialization, hpfs attempts to load the filesystem hashmap from a saved cache.
-1. If saved haspmap cache is not available, it rebuilds the hash map by traversing the entire virtual filesystem.
+1. During **RO/RW session** initialization, hpfs attempts to load the filesystem hash map from the saved cache.
+1. If saved hash map cache is not available, it rebuilds the hash map and saves to the cache by traversing the entire virtual filesystem.
+2. Only **RW session** updates an existing hash map cache. It does so upon exit.
+3. Reading from the hash map cache is performed atomically so that cache updates from RW session do not interfere with cache reads by RO session.
 
 ## Updating file hash
 The following filesystem operations cause the file hash to be changed: `create`, `write`, `truncate`, `rename`.
@@ -36,18 +38,25 @@ The following filesystem operations cause the parent directory hash to be change
 1. **truncate**: `dir_hash = XOR(dir_hash, old_file_hash, new_file_hash)`
 
 ## Hash map inquiry
-During **RW session**, hpfs supports inquiring about hash map information of the virtual filesystem. The query interface is provided via a virtual file path in the RW session virtual filesystem. The following information can be queried:
+During **RO/RW session**, hpfs supports inquiring about hash map information of the virtual filesystem. The query interface is provided via a special virtual file path in the RO/RW session virtual filesystem. The following information can be queried by reading the virtual path as a regular file:
+
+### Directory hash
+The hash of a specified directory or file. This can be used to get the filesystem root hash by querying the root dir ('/').
+
+**Read path**: `<path>/[hpfs.hmap.hash]`
+
+**Response**: `[ hash (32 bytes) ]`
 
 ### Directory children hashes
 List of child file/dir hashes under a specified directory.
 
-**Request**: Perform `read()` of `/hashmap.hpfs/<dir_path>`
+**Read path**: `<dir_path>/[hpfs.hmap.children]`
 
-**Response**: List of entries of `[ entry_name (256 bytes) | is_file | entry_hash (32 bytes) ]`
+**Response**: List of `[ entry_name (256 bytes) | file_type {0=dir,1=file} (32 bytes) | entry_hash (32 bytes) ]`
 
 ### File block hashes
 List of block hashes of a specified file.
 
-**Request**: Perform `read()` of `/hashmap.hpfs/<file_path>`
+**Read path**: `<file_path>/[hpfs.hmap.children]`
 
-**Response**: List of entries of `[ block_hash (32 bytes) ]`
+**Response**: List of `[ block_hash (32 bytes) ]`
