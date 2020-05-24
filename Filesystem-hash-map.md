@@ -9,12 +9,12 @@ hpfs maintains a block hash map of all the virtual files in the filesystem so it
 1. Filesystem root hash is the `dir_hash` of the filesystem root directory.
 
 
-# Intialization
+## Intialization
 
 1. During **RW session** initialization, hpfs attempts to load the filesystem hashmap from a saved cache.
 1. If saved haspmap cache is not available, it rebuilds the hash map by traversing the entire virtual filesystem.
 
-# Updating file hash
+## Updating file hash
 The following filesystem operations cause the file hash to be changed: `create`, `write`, `truncate`, `rename`.
 1. **create**: `file_hash = blake2(file_name)`
 1. **write**: `file_hash = XOR(old_file_hash, old_block_hash, new_block_hash)`
@@ -23,7 +23,7 @@ The following filesystem operations cause the file hash to be changed: `create`,
    - If file size increased: `file_hash = XOR(old_file_hash, old_last_block_hash, effected_new_block_hashes)`
    - If file size reduced: `file_hash = XOR(old_file_hash, effected_old_block_hashes, new_last_block_hash)`
 
-# Updating parent directory hash
+## Updating parent directory hash
 The following filesystem operations cause the parent directory hash to be changed: `mkdir`, `rmdir`, `unlink` and any file hash update caused by `create`, `write`, `truncate`, `rename`.
 1. **mkdir**: `dir_hash = XOR(dir_hash, new_child_dir_hash)` [`new_child_dir_hash = blake2(new_child_dir_name)`]
 1. **rmdir**: `dir_hash = XOR(dir_hash, removed_child_dir_hash)`
