@@ -43,20 +43,20 @@ During **RO/RW session**, hpfs supports inquiring about hash map information of 
 ### Directory hash
 The hash of a specified directory or file. This can be used to get the filesystem root hash by querying the root dir ('/').
 
-**Read path**: `<path>/_hpfs.hmap.hash_`
+**Read path**: `<path>::hpfs.hmap.hash`
 
 **Response**: `[ hash (32 bytes) ]`
 
 ### Directory children hashes
 List of child file/dir hashes under a specified directory.
 
-**Read path**: `<dir_path>/_hpfs.hmap.children_`
+**Read path**: `<dir_path>::hpfs.hmap.children`
 
 **Response**: List of `[ is_file (8 bytes) | name (256 bytes) | hash (32 bytes) ]`
 
 ### File block hashes
 List of block hashes of a specified file.
 
-**Read path**: `<file_path>/_hpfs.hmap.children_`
+**Read path**: `<file_path>::hpfs.hmap.children`
 
 **Response**: List of `[ block_hash (32 bytes) ]`
