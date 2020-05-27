@@ -52,7 +52,7 @@ List of child file/dir hashes under a specified directory.
 
 **Read path**: `<dir_path>/_hpfs.hmap.children_`
 
-**Response**: List of `[ entry_name (256 bytes) | file_type {0=dir,1=file} (32 bytes) | entry_hash (32 bytes) ]`
+**Response**: List of `[ is_file (8 bytes) | name (256 bytes) | hash (32 bytes) ]`
 
 ### File block hashes
 List of block hashes of a specified file.
