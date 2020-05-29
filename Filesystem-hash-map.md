@@ -1,4 +1,4 @@
-hpfs maintains a block hash map of all the virtual files in the filesystem so it can calcuate a root hash of the entire filesystem. [Blake2 hashing](https://libsodium.gitbook.io/doc/hashing/generic_hashing) is used to compute data hashes. XOR is used to calcualte composite hashes in a performance-efficient manner.
+hpfs maintains a block hash map of all the virtual files in the filesystem so it can calcuate a root hash of the entire filesystem. [Blake2 hashing](https://blake2.net/) is used to compute data hashes. XOR is used to calcualte composite hashes in a performance-efficient manner.
 
 1. Block hashes are calculated for each 4MB block of each file.
    - `block_hash = blake2(block_offset + block_data)`
