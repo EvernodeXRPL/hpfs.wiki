@@ -3,12 +3,12 @@ hpfs always needs the **filesystem dir** specified. Filesystem dir is the parent
 RO/RW sessions need the **mount dir** specified as well. Mount dir is where the virtual file system will be mounted.
 
 ### Initiate ReadOnly session
-`hpfs ro <filesystem dir> <mount dir>`
+`hpfs ro <filesystem dir> <mount dir> hmap=<true|false>`
 
 Sending SIGINT to hpfs ReadOnly session indicates session completion.
 
 ### Initiate ReadWrite session
-`hpfs rw <filesystem dir> <mount dir>`
+`hpfs rw <filesystem dir> <mount dir> hmap=<true|false>`
 
 Sending SIGINT to hpfs ReadWrite session indicates session completion.
 
